@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { Auth } from './core/auth';
+import { Notifications } from './core/notifications';
+import { Sidebar } from './layout/sidebar/sidebar';
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Sidebar],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('frontend');
+  auth = inject(Auth);
+  notifications = inject(Notifications);
 }
