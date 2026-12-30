@@ -1,27 +1,64 @@
 <div class="auth">
   <section class="auth-brand">
     <strong>🎫 Ticket Desk</strong>
-    <h1>Join your team in a minute.</h1>
-    <p>Raise a ticket and follow its progress live.</p>
+    <h1>Create your account</h1>
+    <p>Users can log in right away. Employee accounts need admin approval.</p>
   </section>
+
   <section class="auth-side">
-    <form class="card" (ngSubmit)="submit()">
-      <h2>Create account</h2>
-      <label>Username
-        <input name="username" [(ngModel)]="data.username" autocomplete="username" required>
-      </label>
-      <label>Email (optional)
-        <input name="email" type="email" [(ngModel)]="data.email" autocomplete="email">
-      </label>
-      <label>Password
-        <input name="password1" type="password" [(ngModel)]="data.password1" autocomplete="new-password" required>
-      </label>
-      <label>Confirm password
-        <input name="password2" type="password" [(ngModel)]="data.password2" autocomplete="new-password" required>
-      </label>
-      <p class="error" role="alert">{{ error() }}</p>
-      <button class="btn block" type="submit">Register</button>
-      <p class="muted">Already registered? <a routerLink="/login">Log in</a></p>
-    </form>
+    @if (sent()) {
+      <form class="card">
+        <h2>Registration successful</h2>
+        <p>
+          {{ data.account_type === 'employee'
+              ? 'You can log in after an admin approves your account.'
+              : 'You can log in now.' }}
+        </p>
+        <a class="btn" routerLink="/login">Go to login</a>
+      </form>
+    } @else {
+      <form class="card" (ngSubmit)="submit()">
+        <h2>Register</h2>
+
+        <label>Account type
+          <select name="account_type" [(ngModel)]="data.account_type">
+            <option value="user">User</option>
+            <option value="employee">Employee (needs admin approval)</option>
+          </select>
+        </label>
+
+        <label>Username
+          <input name="username" [(ngModel)]="data.username" autocomplete="username" required>
+        </label>
+
+        @if (data.account_type === 'employee') {
+          <label>First name
+            <input name="first_name" [(ngModel)]="data.first_name" required>
+          </label>
+          <label>Last name
+            <input name="last_name" [(ngModel)]="data.last_name" required>
+          </label>
+          <label>Department
+            <input name="department" [(ngModel)]="data.department" required>
+          </label>
+        }
+
+        <label>Email {{ data.account_type === 'employee' ? '' : '(optional)' }}
+          <input name="email" type="email" [(ngModel)]="data.email" autocomplete="email"
+            [required]="data.account_type === 'employee'">
+        </label>
+
+        <label>Password
+          <input name="password1" type="password" [(ngModel)]="data.password1" autocomplete="new-password" required>
+        </label>
+        <label>Confirm password
+          <input name="password2" type="password" [(ngModel)]="data.password2" autocomplete="new-password" required>
+        </label>
+
+        <p class="error" role="alert">{{ error() }}</p>
+        <button class="btn block" type="submit" [disabled]="busy()">Register</button>
+        <p class="muted">Already registered? <a routerLink="/login">Log in</a></p>
+      </form>
+    }
   </section>
 </div>

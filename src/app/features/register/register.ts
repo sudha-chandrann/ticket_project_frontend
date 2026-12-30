@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Auth } from '../../core/auth';
 import { errorText } from '../../core/models';
 
@@ -11,14 +11,32 @@ import { errorText } from '../../core/models';
 })
 export class Register {
   private auth = inject(Auth);
-  private router = inject(Router);
-  data = { username: '', email: '', password1: '', password2: '' };
+
+  data = {
+    account_type: 'user',
+    username: '',
+    first_name: '',
+    last_name: '',
+    email: '',
+    department: '',
+    password1: '',
+    password2: '',
+  };
+
   error = signal('');
+  sent = signal(false);
+  busy = signal(false);
 
   submit() {
+    this.busy.set(true);
+    this.error.set('');
+
     this.auth.register(this.data).subscribe({
-      next: () => this.router.navigateByUrl('/login'),
-      error: (e) => this.error.set(errorText(e)),
+      next: () => this.sent.set(true),
+      error: (e) => {
+        this.error.set(errorText(e));
+        this.busy.set(false);
+      },
     });
   }
 }

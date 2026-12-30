@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Service, inject, signal } from '@angular/core';
-import { Ticket, TicketInput, User } from './models';
+import { Ticket, TicketComment, TicketInput, User } from './models';
 
 @Service()
 export class Tickets {
@@ -19,15 +19,23 @@ export class Tickets {
     return this.http.get<User[]>('/api/employees/');
   }
 
-  create(data: TicketInput) {
+  create(data: Partial<TicketInput>) {
     return this.http.post<Ticket>('/api/tickets/', data);
   }
 
-  update(id: string, data: TicketInput) {
+  update(id: string, data: Partial<TicketInput>) {
     return this.http.put<Ticket>(`/api/tickets/${id}/`, data);
   }
 
   remove(id: number) {
     return this.http.delete(`/api/tickets/${id}/`);
+  }
+
+  comments(id: string) {
+    return this.http.get<TicketComment[]>(`/api/tickets/${id}/comments/`);
+  }
+
+  addComment(id: string, text: string) {
+    return this.http.post<TicketComment>(`/api/tickets/${id}/comments/`, { text });
   }
 }

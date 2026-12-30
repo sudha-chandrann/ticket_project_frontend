@@ -1,31 +1,47 @@
-import { DatePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Notifications } from '../../core/notifications';
+<form class="card form-card" (ngSubmit)="save()">
+  <h1>{{ id() ? 'Update ticket' : 'Create ticket' }}</h1>
 
-@Component({
-  selector: 'app-notifications-page',
-  imports: [DatePipe, RouterLink],
-  template: `
-    <div class="row">
-      <h1>Notifications</h1>
-      <button class="btn" (click)="notifications.markRead()">Mark all as read</button>
-    </div>
-    @for (n of notifications.items(); track n.id) {
-      <div class="card row" [class.unread]="!n.is_read">
-        <div>
-          {{ n.text }}<br>
-          <a [routerLink]="['/tickets', n.ticket_id]">Ticket #{{ n.ticket_id }}</a>
-          <span class="muted"> · {{ n.created_at | date: 'medium' }}</span>
-        </div>
-        @if (!n.is_read) {
-          <button class="btn outline" (click)="notifications.markOne(n.id)">Mark as read</button>
+  <label>Title
+    <input name="title" [(ngModel)]="form().title" [disabled]="!can('title')" required maxlength="200">
+  </label>
+  <label>Description
+    <textarea name="description" rows="5" [(ngModel)]="form().description" [disabled]="!can('description')"></textarea>
+  </label>
+
+  <div class="form-grid">
+    <label>Status
+      <select name="status" [(ngModel)]="form().status" [disabled]="!can('status')">
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+        <option value="closed">Closed</option>
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority" [(ngModel)]="form().priority" [disabled]="!can('priority')">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+    <label>Assign to
+      <select name="assigned_to" [(ngModel)]="form().assigned_to" [disabled]="!can('assigned_to')">
+        <option [ngValue]="null">Unassigned</option>
+        @for (e of employees(); track e.id) {
+          <option [ngValue]="e.id">{{ e.username }}</option>
         }
-      </div>
-    } @empty { <div class="card">No notifications yet.</div> }
-  `,
-})
-export class NotificationsPage {
-  notifications = inject(Notifications);
-  constructor() { this.notifications.load(); }
-}
+      </select>
+    </label>
+  </div>
+
+  @if (can('resolution')) {
+    <label>Resolution
+      <textarea name="resolution" rows="4" maxlength="5000" [(ngModel)]="form().resolution"
+        placeholder="Required to mark Resolved"></textarea>
+    </label>
+  }
+
+  <p class="error" role="alert">{{ error() }}</p>
+  <button class="btn" type="submit">Save</button>
+  <a class="btn outline" routerLink="/tickets">Cancel</a>
+</form>

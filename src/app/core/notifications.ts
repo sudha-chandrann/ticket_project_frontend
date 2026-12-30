@@ -11,7 +11,7 @@ export class Notifications {
   private auth = inject(Auth);
   private tickets = inject(Tickets);
   private router = inject(Router);
-
+  version = signal(0);
   items = signal<Notice[]>([]);
   unread = signal(0);
   toast = signal('');
@@ -64,6 +64,7 @@ export class Notifications {
   private refresh() {
     this.load();
     this.tickets.load();
+    this.version.update((v) => v + 1);
   }
 
   // get a fresh token, then connect again

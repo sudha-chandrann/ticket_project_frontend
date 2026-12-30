@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Service, inject, signal } from '@angular/core';
 import { map, tap } from 'rxjs';
-import { User } from './models';
+import { RegisterData, User } from './models';
 
 @Service()
 export class Auth {
@@ -10,7 +10,7 @@ export class Auth {
   wsToken = '';
 
   check() {
-    return this.http.get<{ user: User | null; ws_token?: string }>('/api/me/').pipe(
+    return this.http.get<{ user: User | null; ws_token?: string }>('/api/auth/me/').pipe(
       tap((r) => {
         this.user.set(r.user);
         this.wsToken = r.ws_token ?? '';
@@ -23,7 +23,7 @@ export class Auth {
     return this.http.post('/api/auth/login/', { username, password });
   }
 
-  register(data: { username: string; email: string; password1: string; password2: string }) {
+  register(data: RegisterData) {
     return this.http.post('/api/auth/register/', data);
   }
 

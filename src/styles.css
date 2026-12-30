@@ -61,3 +61,9 @@ input:focus, textarea:focus, select:focus { outline:3px solid #1f5c3d44; border-
   .auth-brand { padding:28px 20px; }
   .auth-brand h1 { font-size:26px; }
 }
+
+.chat { height:60vh; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+.bubble { align-self:flex-start; max-width:80%; padding:10px 14px; border-radius:14px; background:var(--soft); white-space:pre-wrap; overflow-wrap:anywhere; }
+.bubble.me { align-self:flex-end; background:var(--green); color:var(--bg); }
+.chat-form { display:flex; gap:10px; }
+.chat-form input { margin:0; }

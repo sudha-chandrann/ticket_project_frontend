@@ -37,7 +37,9 @@ export class Sidebar implements OnDestroy {
     { path: '/tickets/new', icon: '＋', name: 'Create Ticket' },
     { path: '/my-tickets', icon: '★', name: 'My Tickets' },
     { path: '/notifications', icon: '🔔', name: 'Notifications' },
+    { path: '/assistant', icon: '✦', name: 'AI Assistant' },
     { path: '/profile', icon: '☺', name: 'Profile' },
+     ...(this.auth.user()?.is_admin ? [{ path: '/approvals', icon: '✔', name: 'Approvals' }] : []),
   ];
 
   constructor() { this.notifications.start(); }
