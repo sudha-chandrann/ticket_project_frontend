@@ -1,0 +1,27 @@
+<div class="auth">
+  <section class="auth-brand">
+    <strong>🎫 Ticket Desk</strong>
+    <h1>Join your team in a minute.</h1>
+    <p>Raise a ticket and follow its progress live.</p>
+  </section>
+  <section class="auth-side">
+    <form class="card" (ngSubmit)="submit()">
+      <h2>Create account</h2>
+      <label>Username
+        <input name="username" [(ngModel)]="data.username" autocomplete="username" required>
+      </label>
+      <label>Email (optional)
+        <input name="email" type="email" [(ngModel)]="data.email" autocomplete="email">
+      </label>
+      <label>Password
+        <input name="password1" type="password" [(ngModel)]="data.password1" autocomplete="new-password" required>
+      </label>
+      <label>Confirm password
+        <input name="password2" type="password" [(ngModel)]="data.password2" autocomplete="new-password" required>
+      </label>
+      <p class="error" role="alert">{{ error() }}</p>
+      <button class="btn block" type="submit">Register</button>
+      <p class="muted">Already registered? <a routerLink="/login">Log in</a></p>
+    </form>
+  </section>
+</div>
