@@ -3,11 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { DocChatDetail, DocChats } from '../../core/doc-chats';
 import { errorText } from '../../core/models';
-
+import { MarkdownPipe } from '../../core/markdown.pipe';
 @Component({
   selector: 'app-pdf-chat',
-  imports: [FormsModule, RouterLink],
-  templateUrl: './pdf-chat.html',
+  imports: [FormsModule, RouterLink, MarkdownPipe],  templateUrl: './pdf-chat.html',
 })
 export class PdfChat {
   docs = inject(DocChats);

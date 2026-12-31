@@ -7,11 +7,14 @@
     }
   </div>
 </div>
+
 <p class="error" role="alert">{{ error() }}</p>
 
 @if (!id()) {
   @for (c of docs.chats(); track c.id) {
-    <div class="card"><a [routerLink]="['/pdf-chat', c.id]">{{ c.title }}</a></div>
+    <div class="card">
+      <a [routerLink]="['/pdf-chat', c.id]">{{ c.title }}</a>
+    </div>
   } @empty {
     <div class="card">Create a chat, then upload a PDF.</div>
   }
@@ -20,7 +23,11 @@
     <label>Add PDFs (up to 5, 10 MB each)
       <input type="file" accept=".pdf" multiple (change)="upload($event)" [disabled]="uploading()">
     </label>
-    @if (uploading()) { <p class="muted" role="status">Uploading and processing…</p> }
+
+    @if (uploading()) {
+      <p class="muted" role="status">Uploading and processing…</p>
+    }
+
     @for (d of c.documents; track d.id) {
       <span class="badge" [class.high]="d.status === 'failed'">
         {{ d.name }} · {{ d.pages }} p · {{ d.status }}
@@ -31,21 +38,31 @@
   <div class="card chat">
     @for (m of c.messages; track m.id) {
       <div class="bubble me">{{ m.question }}</div>
-      <div class="bubble">{{ m.answer }}
+
+      <div class="bubble">
+        <div class="md" [innerHTML]="m.answer | markdown"></div>
         @for (s of m.sources; track s.n) {
           <div class="muted">[{{ s.n }}] {{ s.name }}, page {{ s.page }}</div>
         }
       </div>
     } @empty {
-      @if (!pending()) { <p class="muted">Ask something about your PDFs.</p> }
+      @if (!pending()) {
+        <p class="muted">Ask something about your PDFs.</p>
+      }
     }
-    @if (pending()) { <div class="bubble me">{{ pending() }}</div> }
-    @if (thinking()) { <div class="bubble muted" role="status">Thinking…</div> }
+
+    @if (pending()) {
+      <div class="bubble me">{{ pending() }}</div>
+    }
+    @if (thinking()) {
+      <div class="bubble muted" role="status">Thinking…</div>
+    }
   </div>
 
   <form class="chat-form" (ngSubmit)="send()">
     <input name="question" [(ngModel)]="question" maxlength="1000" autocomplete="off"
-      [placeholder]="hasReadyFile() ? 'Ask a question' : 'Upload a PDF first'" aria-label="Question">
+      [placeholder]="hasReadyFile() ? 'Ask a question' : 'Upload a PDF first'"
+      aria-label="Question">
     <button class="btn" type="submit" [disabled]="thinking() || !hasReadyFile()">Send</button>
   </form>
 }
