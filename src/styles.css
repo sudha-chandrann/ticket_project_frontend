@@ -67,3 +67,18 @@ input:focus, textarea:focus, select:focus { outline:3px solid #1f5c3d44; border-
 .bubble.me { align-self:flex-end; background:var(--green); color:var(--bg); }
 .chat-form { display:flex; gap:10px; }
 .chat-form input { margin:0; }
+
+
+
+.chat { height:50vh; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+.bubble { align-self:flex-start; max-width:80%; padding:10px 14px; border-radius:14px; background:var(--soft); white-space:pre-wrap; overflow-wrap:anywhere; }
+.bubble.me { align-self:flex-end; background:var(--green); color:var(--bg); }
+.chat-form { display:flex; gap:10px; }
+.chat-form input { margin:0; }
+.sidebar .chat-link { flex:none; padding:6px 12px 6px 48px; font-size:14px; }
+.sidebar .chat-link .label { overflow:hidden; text-overflow:ellipsis; }
+.collapsed .chat-link { display:none !important; }
+
+
+.sidebar svg.icon { width:20px; height:20px; }
+.sidebar.collapsed svg.label { display:none; }

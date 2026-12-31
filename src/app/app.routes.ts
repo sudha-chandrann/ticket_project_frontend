@@ -10,6 +10,7 @@ import { TicketForm } from './features/ticket-form/ticket-form';
 import { TicketList } from './features/ticket-list/ticket-list';
 import { Assistant } from './features/assistant/assistant';
 import { Approvals } from './features/approvals/approvals';
+import { PdfChat } from './features/pdf-chat/pdf-chat';
 
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
@@ -24,5 +25,7 @@ export const routes: Routes = [
   { path: 'profile', component: Profile, canActivate: [authGuard] },
   { path: 'assistant', component: Assistant, canActivate: [authGuard] },
   { path: 'approvals', component: Approvals, canActivate: [adminGuard] },
+  { path: 'pdf-chat', component: PdfChat, canActivate: [authGuard] },
+  { path: 'pdf-chat/:id', component: PdfChat, canActivate: [authGuard] },
   { path: '**', redirectTo: '' },
 ];
