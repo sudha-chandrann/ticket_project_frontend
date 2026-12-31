@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
-import { Service, inject, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { map, tap } from 'rxjs';
 import { RegisterData, User } from './models';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Auth {
   private http = inject(HttpClient);
   user = signal<User | null>(null);

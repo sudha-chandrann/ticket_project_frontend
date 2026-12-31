@@ -41,13 +41,14 @@ export class TicketList {
   mine = input<boolean>();
   search = signal('');
   status = signal('');
-  visible = computed(() =>
-    this.tickets.items().filter((t) =>
-      (!this.mine() || t.assigned_to === this.auth.user()?.id) &&
+  visible = computed(() => {
+    const me = this.auth.user()?.id;
+    return this.tickets.items().filter((t) =>
+      (!this.mine() || t.assigned_to === me || t.created_by_id === me) &&
       (!this.status() || t.status === this.status()) &&
       t.title.toLowerCase().includes(this.search().toLowerCase()),
-    ),
-  );
+    );
+  });
 
   constructor() { this.tickets.load(); }
 }

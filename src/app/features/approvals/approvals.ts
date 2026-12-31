@@ -37,6 +37,7 @@ interface Registration {
     } @empty { <div class="card">No {{ status() }} registrations.</div> }
   `,
 })
+
 export class Approvals {
   private http = inject(HttpClient);
   statuses = ['pending', 'approved', 'rejected'];
